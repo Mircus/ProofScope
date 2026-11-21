@@ -1,0 +1,23 @@
+digraph ProofScope {
+  rankdir=LR;
+  graph [fontname="Arial", label="ProofScope: interpretive graph (not certified)", labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#e8efff", fontname="Arial"];
+  "s1" [label="s1: Finite-field zero indicator", fillcolor="#daeade"];
+  "s2" [label="s2: Encode the common-zero count", fillcolor="#daeade"];
+  "s1" -> "s2";
+  "s3" [label="s3: Degree of the indicator polynomial", fillcolor="#e8efff"];
+  "s1" -> "s3";
+  "s4" [label="s4: Finite-field power sums", fillcolor="#daeade"];
+  "s5" [label="s5: Factor monomial sums", fillcolor="#e8efff"];
+  "s4" -> "s5";
+  "s6" [label="s6: Degree obstruction", fillcolor="#daeade"];
+  "s3" -> "s6";
+  "s5" -> "s6";
+  "s7" [label="s7: Global annihilation", fillcolor="#daeade"];
+  "s3" -> "s7";
+  "s5" -> "s7";
+  "s6" -> "s7";
+  "s8" [label="s8: Characteristic forces divisibility", fillcolor="#fae4cf"];
+  "s2" -> "s8";
+  "s7" -> "s8";
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "theorem_id": "rotate_add",
+  "title": "Commutativity under reassociation",
+  "statement": "For natural numbers a,b,c: a + (b + c) = b + (a + c)",
+  "assumptions": ["a,b,c are natural numbers"],
+  "provenance": "curated",
+  "lean_file": "../lean/RotateAdd.lean",
+  "steps": [
+    {"id":"s1","label":"Expose the adjacent pair","statement":"Apply associativity backwards to replace a+(b+c) with (a+b)+c.","kind":"rewrite","depends_on":[],"tags":["reduction"],"role":"key","evidence":{"file":"examples/lean/RotateAdd.lean","line_start":7,"line_end":7}},
+    {"id":"s2","label":"Swap by commutativity","statement":"Replace a+b by b+a without changing the final addend c.","kind":"rewrite","depends_on":["s1"],"tags":["symmetry"],"role":"key","evidence":{"file":"examples/lean/RotateAdd.lean","line_start":8,"line_end":8}},
+    {"id":"s3","label":"Restore grouping","statement":"Use associativity to obtain b+(a+c).","kind":"rewrite","depends_on":["s2"],"tags":["reduction"],"role":"conclusion","evidence":{"file":"examples/lean/RotateAdd.lean","line_start":9,"line_end":9}}
+  ]
+}

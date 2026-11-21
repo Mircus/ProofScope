@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofscope"
+version = "0.1.0"
+description = "A proof-to-concept research prototype for Lean 4 mathematics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Mirco A. Mannucci"}]
+keywords = ["lean", "formal-verification", "mathematics", "proof-analysis"]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.13", "Topic :: Scientific/Engineering :: Mathematics"]
+
+[project.scripts]
+proofscope = "proofscope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+proofscope = ["data/*.json"]

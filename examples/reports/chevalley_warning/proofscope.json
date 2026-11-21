@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "theorem_id": "ChevalleyWarning",
+  "title": "Chevalley–Warning: degree, counting and cancellation",
+  "statement": "Over a finite field F_q of characteristic p, if the sum of the degrees of r polynomials in n variables is less than n, the number of common zeros is divisible by p.",
+  "assumptions": [
+    "Field F_q finite, q = p^k, p prime",
+    "f_1, ..., f_r multivariate polynomials in n variables",
+    "sum_i deg(f_i) < n"
+  ],
+  "provenance": "curated",
+  "lean_file": null,
+  "verification": {
+    "status": "NOT_CHECKED",
+    "scope": "No Lean checker was run."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Finite-field zero indicator",
+      "statement": "Define P(x) = product_i (1 - f_i(x)^(q-1)); P(x)=1 on common zeros and 0 otherwise.",
+      "kind": "construction",
+      "depends_on": [],
+      "tags": [
+        "construction",
+        "counting"
+      ],
+      "role": "key",
+      "evidence": null,
+      "depth": 0,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s2",
+      "label": "Encode the common-zero count",
+      "statement": "Sum of P over F_q^n equals N viewed as an element of F_q.",
+      "kind": "reduction",
+      "depends_on": [
+        "s1"
+      ],
+      "tags": [
+        "counting",
+        "reduction"
+      ],
+      "role": "key",
+      "evidence": null,
+      "depth": 1,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s3",
+      "label": "Degree of the indicator polynomial",
+      "statement": "deg(P) <= (q-1) sum_i deg(f_i) < n(q-1).",
+      "kind": "bound",
+      "depends_on": [
+        "s1"
+      ],
+      "tags": [
+        "degree"
+      ],
+      "role": "support",
+      "evidence": null,
+      "depth": 1,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s4",
+      "label": "Finite-field power sums",
+      "statement": "Sum_{a in F_q} a^m = 0 unless m is a positive multiple of (q-1), in which case it equals -1 in F_q; for m=0 the sum is q=0 in F_q.",
+      "kind": "lemma",
+      "depends_on": [],
+      "tags": [
+        "cancellation"
+      ],
+      "role": "key",
+      "evidence": null,
+      "depth": 0,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s5",
+      "label": "Factor monomial sums",
+      "statement": "A sum of a multivariate monomial across F_q^n factors as a product of one-variable power sums.",
+      "kind": "factorization",
+      "depends_on": [
+        "s4"
+      ],
+      "tags": [
+        "reduction",
+        "cancellation"
+      ],
+      "role": "support",
+      "evidence": null,
+      "depth": 1,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s6",
+      "label": "Degree obstruction",
+      "statement": "A monomial can have nonzero global sum only if every exponent is at least q-1; therefore its total degree is at least n(q-1).",
+      "kind": "obstruction",
+      "depends_on": [
+        "s3",
+        "s5"
+      ],
+      "tags": [
+        "degree",
+        "cancellation"
+      ],
+      "role": "key",
+      "evidence": null,
+      "depth": 2,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s7",
+      "label": "Global annihilation",
+      "statement": "By linearity and the degree bound, every monomial in P has vanishing sum; hence the global sum of P is zero.",
+      "kind": "conclusion",
+      "depends_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "tags": [
+        "cancellation"
+      ],
+      "role": "key",
+      "evidence": null,
+      "depth": 3,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s8",
+      "label": "Characteristic forces divisibility",
+      "statement": "The element of F_q corresponding to N is zero, hence p divides N.",
+      "kind": "conclusion",
+      "depends_on": [
+        "s2",
+        "s7"
+      ],
+      "tags": [
+        "counting"
+      ],
+      "role": "conclusion",
+      "evidence": null,
+      "depth": 4,
+      "interpretation_status": "INTERPRETIVE"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "cancellation",
+      "label": "Cancellation / annihilation",
+      "description": "An algebraic or summation operation eliminates terms.",
+      "step_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "basis": "curated tags",
+      "status": "INTERPRETIVE",
+      "score": 0.9
+    },
+    {
+      "id": "counting",
+      "label": "Counting by algebraic encoding",
+      "description": "A counting statement is encoded as an algebraic expression.",
+      "step_ids": [
+        "s1",
+        "s2",
+        "s8",
+        "s3"
+      ],
+      "basis": "curated tags + lexical hints",
+      "status": "INTERPRETIVE",
+      "score": 0.9
+    },
+    {
+      "id": "degree",
+      "label": "Degree / dimension obstruction",
+      "description": "A degree or dimension bound rules out a configuration.",
+      "step_ids": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "basis": "curated tags + lexical hints",
+      "status": "INTERPRETIVE",
+      "score": 0.86
+    },
+    {
+      "id": "reduction",
+      "label": "Reduction / change of representation",
+      "description": "A difficult goal is transferred to another representation or equivalent problem.",
+      "step_ids": [
+        "s2",
+        "s5"
+      ],
+      "basis": "curated tags",
+      "status": "INTERPRETIVE",
+      "score": 0.83
+    },
+    {
+      "id": "construction",
+      "label": "Witness / object construction",
+      "description": "An object is constructed to meet the target property.",
+      "step_ids": [
+        "s1"
+      ],
+      "basis": "curated tags",
+      "status": "INTERPRETIVE",
+      "score": 0.8
+    }
+  ],
+  "backbone_step_ids": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "s8"
+  ],
+  "backbone_status": "HEURISTIC_SELECTION",
+  "questions": [
+    {
+      "question": "Which of the listed assumptions can be weakened without invalidating the theorem?",
+      "method": "Seek a new proof or a genuine countermodel; failure of an existing proof is not evidence of necessity.",
+      "status": "OPEN_QUESTION"
+    },
+    {
+      "question": "Does the conceptual backbone transfer to a structurally different example?",
+      "method": "Extract a shared intermediate lemma, then try formal reconstruction in the new setting.",
+      "status": "OPEN_QUESTION"
+    },
+    {
+      "question": "What changes in the infinite-dimensional or infinite setting?",
+      "method": "Test canonical infinite counterexamples, then identify missing compactness/finiteness conditions.",
+      "status": "OPEN_QUESTION"
+    },
+    {
+      "question": "Does the argument survive over rings, or under changes of characteristic?",
+      "method": "Isolate inverse-using steps; test finite rings and build counterexamples.",
+      "status": "OPEN_QUESTION"
+    },
+    {
+      "question": "Is the degree/dimension inequality sharp?",
+      "method": "Test boundary cases and seek explicit counterexamples at the threshold.",
+      "status": "OPEN_QUESTION"
+    }
+  ],
+  "trust_notes": [
+    "Source trace structure and links have not been kernel-certified by ProofScope.",
+    "A Lean file check, if present, checks that source file; it does not certify this conceptual graph.",
+    "All discovered concepts are interpretations, never proven equivalences or minimal hypotheses.",
+    "Open questions are proposals, not theorems or verified counterexamples."
+  ]
+}

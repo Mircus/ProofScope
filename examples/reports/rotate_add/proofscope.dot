@@ -1,0 +1,10 @@
+digraph ProofScope {
+  rankdir=LR;
+  graph [fontname="Arial", label="ProofScope: interpretive graph (not certified)", labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#e8efff", fontname="Arial"];
+  "s1" [label="s1: Expose the adjacent pair", fillcolor="#daeade"];
+  "s2" [label="s2: Swap by commutativity", fillcolor="#daeade"];
+  "s1" -> "s2";
+  "s3" [label="s3: Restore grouping", fillcolor="#fae4cf"];
+  "s2" -> "s3";
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "theorem_id": "rotate_add",
+  "title": "Commutativity under reassociation",
+  "statement": "For natural numbers a,b,c: a + (b + c) = b + (a + c)",
+  "assumptions": [
+    "a,b,c are natural numbers"
+  ],
+  "provenance": "curated",
+  "lean_file": "../lean/RotateAdd.lean",
+  "verification": {
+    "status": "NOT_CHECKED",
+    "scope": "No Lean checker was run."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Expose the adjacent pair",
+      "statement": "Apply associativity backwards to replace a+(b+c) with (a+b)+c.",
+      "kind": "rewrite",
+      "depends_on": [],
+      "tags": [
+        "reduction"
+      ],
+      "role": "key",
+      "evidence": {
+        "file": "examples/lean/RotateAdd.lean",
+        "line_start": 7,
+        "line_end": 7
+      },
+      "depth": 0,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s2",
+      "label": "Swap by commutativity",
+      "statement": "Replace a+b by b+a without changing the final addend c.",
+      "kind": "rewrite",
+      "depends_on": [
+        "s1"
+      ],
+      "tags": [
+        "symmetry"
+      ],
+      "role": "key",
+      "evidence": {
+        "file": "examples/lean/RotateAdd.lean",
+        "line_start": 8,
+        "line_end": 8
+      },
+      "depth": 1,
+      "interpretation_status": "INTERPRETIVE"
+    },
+    {
+      "id": "s3",
+      "label": "Restore grouping",
+      "statement": "Use associativity to obtain b+(a+c).",
+      "kind": "rewrite",
+      "depends_on": [
+        "s2"
+      ],
+      "tags": [
+        "reduction"
+      ],
+      "role": "conclusion",
+      "evidence": {
+        "file": "examples/lean/RotateAdd.lean",
+        "line_start": 9,
+        "line_end": 9
+      },
+      "depth": 2,
+      "interpretation_status": "INTERPRETIVE"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "reduction",
+      "label": "Reduction / change of representation",
+      "description": "A difficult goal is transferred to another representation or equivalent problem.",
+      "step_ids": [
+        "s1",
+        "s3"
+      ],
+      "basis": "curated tags",
+      "status": "INTERPRETIVE",
+      "score": 0.83
+    },
+    {
+      "id": "symmetry",
+      "label": "Symmetry / equivariance",
+      "description": "A symmetry reduces the effective problem or constrains the answer.",
+      "step_ids": [
+        "s2"
+      ],
+      "basis": "curated tags",
+      "status": "INTERPRETIVE",
+      "score": 0.8
+    }
+  ],
+  "backbone_step_ids": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "backbone_status": "HEURISTIC_SELECTION",
+  "questions": [
+    {
+      "question": "Which of the listed assumptions can be weakened without invalidating the theorem?",
+      "method": "Seek a new proof or a genuine countermodel; failure of an existing proof is not evidence of necessity.",
+      "status": "OPEN_QUESTION"
+    },
+    {
+      "question": "Does the conceptual backbone transfer to a structurally different example?",
+      "method": "Extract a shared intermediate lemma, then try formal reconstruction in the new setting.",
+      "status": "OPEN_QUESTION"
+    }
+  ],
+  "trust_notes": [
+    "Source trace structure and links have not been kernel-certified by ProofScope.",
+    "A Lean file check, if present, checks that source file; it does not certify this conceptual graph.",
+    "All discovered concepts are interpretations, never proven equivalences or minimal hypotheses.",
+    "Open questions are proposals, not theorems or verified counterexamples."
+  ]
+}
