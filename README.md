@@ -1,3 +1,10 @@
+<div align="center">
+
+<img src="assets/ProofScope-logo.png" alt="ProofScope Logo" width="350">
+
+### From Formal Proofs to Mathematical Understanding
+
+</div>
 # 🔬 ProofScope
 
 **From verified proofs to mathematical ideas.** A minimal, evidence-aware research prototype for extracting *candidate* mathematical mechanisms, explanatory backbones, and counterfactual questions from Lean-oriented proof traces.
@@ -159,3 +166,4 @@ Contributions are welcome: Lean export prototypes, graph-theoretic segmentation,
 Designed as an open research artifact in the spirit of **Higher Math for the Impatient** and HoloMathics' experiments in AI-assisted mathematical discovery.
 
 **License:** MIT.
+
