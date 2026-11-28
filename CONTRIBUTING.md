@@ -27,7 +27,7 @@ Open an issue (or contact the maintainer) stating the problem, the input artifac
 3. Write small, falsifiable tests before expanding interpretation rules.
 4. Run `python -m unittest discover -s tests -v`. If you change the analyzer or the renderer, regenerate the committed example reports (`proofscope demo -o examples/reports/chevalley_warning` and `proofscope report examples/traces/rotate_add.trace.json -o examples/reports/rotate_add`); the tests fail otherwise.
 5. If you add a Lean file under `examples/lean`, check it with `proofscope check <file> --checker lean` (the toolchain is pinned there) and add it to the CI workflow.
-6. If you change the paper, run `bash Paper/build.sh` after committing the source and commit the regenerated `Paper/main.pdf`.
+6. The paper's LaTeX source is maintained outside this repository. To propose a change to the paper, open an issue citing the section of `Paper/main.pdf`.
 7. Open a pull request with the rationale, the exact tests, and known limitations.
 
 ## Standards

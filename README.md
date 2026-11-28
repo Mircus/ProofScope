@@ -13,7 +13,7 @@
 
 ![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-indigo) ![Python >=3.11](https://img.shields.io/badge/python-%3E%3D3.11-blue) ![Paper v1.1](https://img.shields.io/badge/paper-v1.1-indigo) ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
-**[Read the paper (v1.1, PDF)](Paper/main.pdf)** · [LaTeX source](Paper/main.tex) · [Validation report](docs/VALIDATION.md) · [Contribute](CONTRIBUTING.md) · [Research TODOs](TODO.md)
+**[Read the paper (v1.1, PDF)](Paper/main.pdf)** · [Validation report](docs/VALIDATION.md) · [Contribute](CONTRIBUTING.md) · [Research TODOs](TODO.md)
 
 ## The big idea
 
@@ -137,7 +137,7 @@ examples/
   traces/         # curated illustrative proof DAGs
   lean/           # two small Lean theorems, pinned toolchain
   reports/        # generated example output (regression-tested)
-Paper/            # paper v1.1: LaTeX source, bibliography, PDF, reproducible build
+Paper/            # paper v1.1: PDF and bibliography
 scripts/          # PowerShell installation and demo aids
 docs/             # architecture, trust model, roadmap, validation report
 tests/            # stdlib unittest suite
@@ -165,7 +165,7 @@ Both report `FILE_ACCEPTED_BY_LEAN`, which concerns the source files only. CI ru
 
 [`Paper/main.pdf`](Paper/main.pdf) is *ProofScope: From Machine-Checked Proofs to Mathematical Understanding*, version 1.1 (28 November 2026). It is a research proposal and prototype description, not a report of empirical results. Version 1.1 adds a section on geometric proof complexity (Statman, Buss, Carbone, Semmes), a section on the companion project DPT-Lab, a table comparing the proposed trust labels with what v0.1 implements, and a dated addendum on the shorter Lean editions of the GRH development (ProofScope has not analysed them).
 
-`Paper/build.sh` rebuilds the PDF from the committed `Paper/main.tex` and `Paper/refs.bib` in the Docker image `texlive/texlive:latest-medium`; the result is byte-identical to the committed PDF for the same image version, and the script fails on any LaTeX or BibTeX warning.
+The LaTeX source is not distributed in this repository. The committed PDF was built reproducibly from it in the Docker image `texlive/texlive:latest-medium`.
 
 ## DPT-Lab: the companion project
 
