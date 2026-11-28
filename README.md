@@ -11,7 +11,9 @@
 
 > **ProofScope v0.1 is a working prototype, not an automatic mathematical understanding engine.** It runs a graph analysis over structured traces, highlights concepts with rules, generates reusable HTML/Markdown/DOT/JSON reports, and can invoke Lean to check an attached `.lean` source file. Its explanations and its trace edges are **not** certified by Lean. This distinction is fundamental.
 
-![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-indigo) ![Python >=3.11](https://img.shields.io/badge/python-%3E%3D3.11-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green)
+![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-indigo) ![Python >=3.11](https://img.shields.io/badge/python-%3E%3D3.11-blue) ![Paper v1.1](https://img.shields.io/badge/paper-v1.1-indigo) ![License MIT](https://img.shields.io/badge/license-MIT-green)
+
+**[Read the paper (v1.1, PDF)](Paper/main.pdf)** · [LaTeX source](Paper/main.tex) · [Validation report](docs/VALIDATION.md) · [Contribute](CONTRIBUTING.md) · [Research TODOs](TODO.md)
 
 ## The big idea
 
@@ -133,12 +135,13 @@ src/proofscope/
   data/           # packaged demo trace
 examples/
   traces/         # curated illustrative proof DAGs
-  lean/           # small Lean test theorem
-  reports/        # generated example output
+  lean/           # two small Lean theorems, pinned toolchain
+  reports/        # generated example output (regression-tested)
+Paper/            # paper v1.1: LaTeX source, bibliography, PDF, reproducible build
 scripts/          # PowerShell installation & publication aids
-docs/             # architecture, trust model, research roadmap
+docs/             # architecture, trust model, roadmap, validation report
 tests/            # stdlib unittest suite
-.github/workflows/# Python CI (not Lean CI)
+.github/workflows/# Python tests and Lean example checks
 ```
 
 ## Tests
@@ -147,7 +150,35 @@ tests/            # stdlib unittest suite
 python -m unittest discover -s tests -v
 ```
 
-The Python tests run without Lean. `RotateAdd.lean` was authored for Lean 4 but **could not be compiled in this build environment because Lean/Lake are not installed**. Before promoting any checking result to `FILE_ACCEPTED_BY_LEAN`, run the provided `check` command on a machine with a Lean installation.
+The Python tests run without Lean. They include regression tests that fail if the committed example reports in `examples/reports/` no longer match what the code generates.
+
+The Lean examples (`RotateAdd.lean`, and `SwapConjunction.lean`, the paper's microcase) are pinned to Lean 4.19.0 by `examples/lean/lean-toolchain`. With [elan](https://lean-lang.org/install/) installed:
+
+```bash
+proofscope check examples/lean/RotateAdd.lean --checker lean
+proofscope check examples/lean/SwapConjunction.lean --checker lean
+```
+
+Both report `FILE_ACCEPTED_BY_LEAN`, which concerns the source files only. CI runs these checks too. See [the validation report](docs/VALIDATION.md).
+
+## The paper
+
+[`Paper/main.pdf`](Paper/main.pdf) is *ProofScope: From Machine-Checked Proofs to Mathematical Understanding*, version 1.1 (28 November 2026). It is a research proposal and prototype description, not a report of empirical results. Version 1.1 adds a section on geometric proof complexity (Statman, Buss, Carbone, Semmes), a section on the companion project DPT-Lab, and a table comparing the proposed trust labels with what v0.1 implements.
+
+`Paper/build.sh` rebuilds the PDF from the committed `Paper/main.tex` and `Paper/refs.bib` in the Docker image `texlive/texlive:latest-medium`; the result is byte-identical to the committed PDF for the same image version, and the script fails on any LaTeX or BibTeX warning.
+
+## DPT-Lab: the companion project
+
+[DPT-Lab](https://github.com/Mircus/DPT-Lab) develops the mathematics of proof **feasibility**; ProofScope studies proof **understanding**. They are independent: no shared code, no runtime dependency, and each builds and is tested on its own.
+
+| | DPT-Lab | ProofScope |
+| --- | --- | --- |
+| Discipline | Mathematical proof theory | Computational mathematical interpretation |
+| Central question | What makes a proof feasible? | What makes a proof understandable? |
+| Mathematical foundation | Resource algebras and feasibility spectra | Evidence-carrying conceptual abstractions |
+| Long-term ambition | Certified structural optimization | Recovery of mathematical ideas |
+
+Two independent projects, one research programme: mathematics beyond formal verification. Section 9 of the paper describes the connections.
 
 ## Research roadmap
 
@@ -161,9 +192,13 @@ The Python tests run without Lean. `RotateAdd.lean` was authored for Lean 4 but 
 
 ## Collaborating
 
-Contributions are welcome: Lean export prototypes, graph-theoretic segmentation, verified lemma extraction, mathematical case studies, counterexample generators, and evaluation studies. Read [CONTRIBUTING](CONTRIBUTING.md) and [Trust model](docs/TRUST_MODEL.md).
+Contributions are welcome: Lean export prototypes, graph-theoretic segmentation, verified lemma extraction, mathematical case studies, counterexample generators, and evaluation studies. You do not need to be a Lean expert. Read [CONTRIBUTING](CONTRIBUTING.md), the [research TODO list](TODO.md) and the [trust model](docs/TRUST_MODEL.md). The repository is currently private; ask the maintainer for access.
 
 Designed as an open research artifact in the spirit of **Higher Math for the Impatient** and HoloMathics' experiments in AI-assisted mathematical discovery.
 
-**License:** MIT.
+## Citation
+
+Mirco A. Mannucci, *ProofScope: From Machine-Checked Proofs to Mathematical Understanding — An Evidence-Carrying Architecture for Conceptual Reconstruction, Heuristic Proof Extraction, and Mathematical Transfer*, research proposal and prototype description, version 1.1, 28 November 2026, HoloMathics LLC. Not peer reviewed; no arXiv identifier yet.
+
+**License:** [MIT](LICENSE).
 

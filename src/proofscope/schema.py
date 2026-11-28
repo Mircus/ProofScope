@@ -180,4 +180,4 @@ def read_trace(path: str | Path) -> Trace:
 def write_trace(trace: Trace, path: str | Path) -> None:
     dest = Path(path)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(trace.as_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    dest.write_text(json.dumps(trace.as_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

@@ -152,6 +152,7 @@ def write_outputs(analysis: dict, output_dir: str | Path, formats: tuple[str, ..
         if ext not in renderers:
             raise ValueError(f'Unsupported format: {ext}')
         path = dest / f'proofscope.{ext}'
-        path.write_text(renderers[ext](), encoding='utf-8')
+        # LF on every platform, so regenerated reports are byte-identical to the committed examples.
+        path.write_text(renderers[ext](), encoding='utf-8', newline='\n')
         results.append(path)
     return results

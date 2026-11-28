@@ -16,3 +16,20 @@ jobs:
       - run: python -m pip install -e .
       - run: python -m unittest discover -s tests -v
       - run: proofscope demo -o out/demo
+
+  lean-examples:
+    # Checks the Lean example files with the toolchain pinned in examples/lean/lean-toolchain.
+    # FILE_ACCEPTED_BY_LEAN concerns these source files only, not any trace or interpretation.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install elan (toolchain chosen by lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: python -m pip install -e .
+      - run: proofscope check examples/lean/RotateAdd.lean --checker lean
+      - run: proofscope check examples/lean/SwapConjunction.lean --checker lean

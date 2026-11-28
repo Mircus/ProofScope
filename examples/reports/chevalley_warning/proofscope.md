@@ -77,4 +77,5 @@ Evidence step IDs: `s1`. Basis: curated tags. Status: `INTERPRETIVE`.
 - Source trace structure and links have not been kernel-certified by ProofScope.
 - A Lean file check, if present, checks that source file; it does not certify this conceptual graph.
 - All discovered concepts are interpretations, never proven equivalences or minimal hypotheses.
+- Concept scores are uncalibrated ranking heuristics, not probabilities of mathematical correctness.
 - Open questions are proposals, not theorems or verified counterexamples.

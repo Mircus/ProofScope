@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — paper v1.1 and validation (software version unchanged: 0.1.0)
+
+- Paper v1.1 in `Paper/` (LaTeX source, bibliography, PDF) with a reproducible Docker build, `Paper/build.sh`.
+- Paper: new sections on geometric proof complexity and on the companion project DPT-Lab; a table mapping proposed trust labels to the statuses v0.1 emits; corrected prototype status, microcase listing and references.
+- `docs/VALIDATION.md`: every prototype claim in the paper checked against the code; reference audit.
+- Fixed: committed example reports were stale (missing a trust note); regenerated, with regression tests.
+- Fixed: reports and traces were written with CRLF on Windows; now LF on all platforms.
+- Added `examples/lean/SwapConjunction.lean` (the paper's microcase) and `examples/lean/lean-toolchain` (Lean 4.19.0); CI now checks both Lean examples.
+- Contributor guide and research TODO list rewritten.
+
 ## 0.1.0 — prototype
 
 - Versioned and validated conceptual proof-DAG JSON format.
