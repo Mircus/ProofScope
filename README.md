@@ -138,7 +138,7 @@ examples/
   lean/           # two small Lean theorems, pinned toolchain
   reports/        # generated example output (regression-tested)
 Paper/            # paper v1.1: LaTeX source, bibliography, PDF, reproducible build
-scripts/          # PowerShell installation & publication aids
+scripts/          # PowerShell installation and demo aids
 docs/             # architecture, trust model, roadmap, validation report
 tests/            # stdlib unittest suite
 .github/workflows/# Python tests and Lean example checks

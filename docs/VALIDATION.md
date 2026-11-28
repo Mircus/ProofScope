@@ -51,6 +51,11 @@ This report checks every claim the paper makes about the ProofScope code and exa
 
 No defects were found in trace validation, concept labelling, HTML escaping or the Lean invocation.
 
+### Repository changes (final pass)
+
+- `LICENSE`: copyright notice harmonised with DPT-Lab, "Copyright (c) 2026 Mirco A. Mannucci and contributors"; the license text is otherwise identical to DPT-Lab's. The manuscript keeps the HoloMathics LLC affiliation.
+- `scripts/publish_github.ps1` removed: it created a new **public** repository through `gh`. The repository exists and stays private; ordinary Git is sufficient. `scripts/START_HERE_POWERSHELL.txt` no longer refers to it.
+
 ## 5. Manuscript weaknesses (v1.0) and how v1.1 handles them
 
 | Issue | v1.1 |
@@ -64,6 +69,7 @@ No defects were found in trace validation, concept labelling, HTML escaping or t
 | BibTeX style lowercased titles ("riemann hypothesis", "Rh lean proof", "Mathlib.fieldtheory...") | Titles brace-protected |
 | No discussion of geometric proof complexity | New §8.1 (Statman, Buss, Carbone, Carbone–Semmes, Hughes, cut introduction, Arana–Stafford) |
 | No relation to the companion project | New §9 and Table 3; independence stated explicitly |
+| Related work described an unverifiable tool (`leagent/lean-extract`) and did not separate ProofScope's contribution from existing systems | Rewritten around LeanDojo, LeanDojo-v2, LeanAgent, LeanArchitect, Explorable Proofs and ProofOptimizer; Table 2 lists each system's primary purpose; the contribution is stated as a five-part combination with no novelty claimed for any component |
 
 The mathematics was re-checked line by line: Proposition 3.3 (certificate composition), Proposition 3.4 (NP-hardness by reduction from weighted set cover), the Chevalley–Warning proof (indicator polynomial, power sums, degree bound, characteristic) and the counterexample `f = X^(q-1) - 1` (zero set of size `q - 1`, not divisible by `p`; the degree hypothesis fails since `q - 1 >= 1 = n`). No errors were found.
 
@@ -78,22 +84,58 @@ Each is checked against DPT-Lab v0.4 (`main` at `8252c9f`). They are stated in t
 | Cheapest attainable cost vectors form a unique finite antichain of Pareto-minimal profiles | `DPT.Classical.spectrum_basis` |
 | Different monotone scalarisations can pick different points | `DPT/Spectra/Examples.lean`: profiles (2,10) and (7,3); ℓ¹ prefers one, the first coordinate the other |
 
-## 7. Reference audit (v1.1)
+## 7. Reference audit (final, v1.1)
 
-Spot-checked by web search on 28 November 2026. Entries not listed were not checked individually.
+All 40 entries of `Paper/refs.bib` were checked on 28 November 2026 against a primary source, publisher record, conference listing or bibliographic database. Every entry is cited, and every citation key resolves (checked by script and by the build, which fails on undefined citations).
 
-| Reference | Finding | Action |
+Status key: **confirmed** — matched against the source given; **author-sourced** — taken from the author's own investigation, not independently confirmed here; **self** — the author's own work.
+
+| Key | Status and source | Change in v1.1 |
 | --- | --- | --- |
-| `alpoge2026`, `leanmathlib2026rh`, `riemannrev2026` | Sources exist and match the description | none |
-| `sutherland2026rh` | Not checked directly; secondary sources describe Sutherland's checks as still in progress on 23 November | paper keeps the 21 November account and says so |
-| `leandojov2` (arXiv 2611.09048) | Confirmed | none |
-| `leanarchitect2026` (arXiv 2601.22554) | Confirmed; also published at ITP 2026, LIPIcs 382, paper 25 | venue added |
-| `explorable2026` | Title was wrong; the arXiv title is "Making Written Theorems Explorable by Grounding Them in Formal Representations" and the system is "Explorable Theorems". The UIST venue and DOI could not be confirmed | title and system name corrected; unconfirmed venue and DOI removed |
-| `leaninfotree` | URL pointed to a non-standard `leanprover.github.io/hex/` path | changed to the standard API documentation path |
-| **`leagent2026`** (`github.com/leanprover/leagent`, `lean-extract`) | **Not found.** Searches return LeanAgent (lean-dojo) and other extraction tools, not this repository | **unchanged; the author must confirm or replace before submission** |
-| **`quanta2026rh`** | **The cited title was not found**; the URL path looks unusual | **unchanged; the author must confirm or replace before submission** |
-| `scopeledger2026` | In `refs.bib` but not cited | not checked |
-| New geometric references | Bibliographic data taken from the DPT-Lab manuscript and checked against standard knowledge; `carbonesemmes1999` appeared in `Collegium Logicum` (DPT-Lab's bibliography says "Colloquium Logicum") | DPT-Lab is frozen; its entry is noted here, not changed |
+| `alpoge2026` | confirmed: announcement exists (Lean community post, `riemann-rev`, secondary reports) | none |
+| `leanmathlib2026rh` | confirmed: Lean community blog post of 21 Nov 2026 | now also cited for the release (replaces Quanta) |
+| `sutherland2026rh` | **not confirmed**: the page `math.mit.edu/~drew/grh/` did not appear in searches; secondary reports describe Sutherland's checks as still in progress on 23 Nov | none; the author consulted it on 21 Nov and should re-check it before submission |
+| `riemannrev2026` | confirmed: GitHub repository `nasqret/riemann-rev` | none |
+| `demoura2021lean` | confirmed: Springer, CADE-28, LNCS 12699, pp. 625–635 | series and volume added |
+| `mathlib2020` | confirmed: ACM, CPP 2020, pp. 367–381 | none |
+| `leaninfotree` | API documentation path | URL corrected earlier in v1.1 |
+| `leandojo2023` | confirmed: NeurIPS 2023 Datasets and Benchmarks (oral), arXiv 2306.15626, nine authors | **added** (replaces `leagent2026`) |
+| `leandojov2` | confirmed: arXiv 2611.09048 | none |
+| `leanagent2025` | confirmed: ICLR 2025 poster, arXiv 2410.06209 | **added** |
+| `leanarchitect2026` | confirmed: arXiv 2601.22554 and ITP 2026, LIPIcs 382, paper 25 | venue added |
+| `explorable2026` | author-sourced: UIST 2026, DOI 10.1145/3830398.3830614, conference PDF on Andrew Head's site. My searches found only the arXiv version (titled "Making Written Theorems Explorable…") and could not reach the conference record; the author located the conference version, the DBLP listing and the CMU announcement | **conference title, venue and DOI restored**; arXiv kept as preprint |
+| `proofoptimizer2026` | confirmed: ICLR 2026 poster, arXiv 2510.15700 | now `@inproceedings` |
+| `deepseekproverv2` | confirmed: arXiv 2504.21801 | none |
+| `chainofstates2025` | confirmed: arXiv 2512.10317, seven authors | none |
+| `bundy1988` | confirmed: CADE-9, LNCS 310, pp. 111–120, DOI 10.1007/BFb0012826 | pages added |
+| `hamami2024` | confirmed: Noûs 58(4), pp. 1073–1106, DOI 10.1111/nous.12489 | pages added |
+| `kohlenbach2008` | confirmed: Springer Monographs in Mathematics, DOI 10.1007/978-3-540-77533-1 | none |
+| `grunwald2007` | confirmed: MIT Press 2007, Adaptive Computation and Machine Learning series | unconfirmed DOI removed |
+| `egg2021` | confirmed: PACMPL 5(POPL), pp. 1–29, DOI 10.1145/3434304 | pages added |
+| `nitpick2010` | confirmed: ITP 2010, LNCS 6172, pp. 131–146, DOI 10.1007/978-3-642-14052-5_11 | URL to a 2009 workshop PDF replaced by DOI |
+| `irelandrosen1990` | standard reference (Springer GTM 84, 2nd ed., 1990) | series added; now cited for the classical Chevalley–Warning proof |
+| `mathlibchevalley`, `mathlibriemann` | Mathlib API documentation pages | none |
+| `karp1972` | standard reference (Plenum, pp. 85–103) | none |
+| `statman1974` | confirmed: cited as Statman's unpublished Stanford thesis by Carbone (2009) and nLab | none |
+| `statman1979` | confirmed: Proc. AMS 75, pp. 104–107, DOI 10.1090/S0002-9939-1979-0529224-9 | DOI added |
+| `buss1991` | confirmed: APAL 53, pp. 75–102 (Crossref, author's page) | none |
+| `carbone1997` | confirmed: APAL 83(3), pp. 249–299 | none |
+| `carbone1999dup` | confirmed against the author's PDF: APAL 100, **pp. 1–67** | page range corrected (was 1–76, as in the DPT-Lab bibliography) |
+| `carbone2000` | confirmed: Trans. AMS 352, pp. 2049–2075 | none |
+| `carbone2009` | confirmed: APAL 161(2) | none |
+| `carbonesemmes1997` | confirmed: Bull. AMS 34, pp. 131–159; arXiv math/9607204 | none |
+| `carbonesemmes1999` | confirmed only as **IHES preprint M/96/64, 1996**, which is how the 1997 Bulletin article cites it. No journal publication was found; the "Collegium Logicum" venue proposed earlier in this branch is unsupported | now cited as the IHES preprint |
+| `carbonesemmes2000` | confirmed: Oxford University Press, 2000, ISBN 978-0-19-850729-1 | unconfirmed DOI replaced by ISBN |
+| `hughes2006` | confirmed: Annals of Mathematics 164(3), pp. 1065–1076 | none |
+| `hetzl2014` | confirmed: TCS 549, pp. 1–16, DOI 10.1016/j.tcs.2014.05.018 | DOI added |
+| `aranastafford2023` | confirmed: Synthese 202:38, DOI 10.1007/s11229-023-04184-5 | none |
+| `proofscope2026`, `dpt2026` | self | `dpt2026` added; marked private |
+
+Removed: `leagent2026` (the repository `leanprover/leagent` and its `lean-extract` tool could not be found by me or by the author; all text depending on it was rewritten around LeanDojo and LeanDojo-v2), `quanta2026rh` (title not found; the Quanta article found in searches concerns the separate October 2026 quasi-Riemann result and is not used), and `scopeledger2026` (uncited, unverified).
+
+Descriptions of external tools now state only what their own papers document: LeanDojo (extraction of proof states, tactics and premises; interaction), LeanDojo-v2 (tracing, training, proof search), LeanAgent (lifelong learning for theorem proving), LeanArchitect (blueprint generation and dependency inference), Explorable Proofs (written proof to formal representation; 16-participant study), ProofOptimizer (language-model proof shortening checked by Lean). The paper claims no novelty or superiority for any of these components; its proposed contribution is stated as a combination (§8, end).
+
+Note for DPT-Lab, which is frozen and was not changed: its bibliography has `Carbone1999a` with pages 1–76 (should be 1–67) and `CarboneSemmes1999` in "Colloquium Logicum" (attested only as an IHES preprint).
 
 ## 8. Reproduce
 

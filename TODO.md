@@ -7,7 +7,8 @@ A backlog, not an authorization to build everything. Take one well-defined task 
 - [x] Put the paper's LaTeX source and PDF in the repository, with a reproducible build (`Paper/build.sh`).
 - [x] Check every prototype claim in the paper against the code ([docs/VALIDATION.md](docs/VALIDATION.md)).
 - [x] Compile the Lean examples with a pinned toolchain; check them in CI.
-- [ ] **Confirm or replace two references** that could not be verified: `leagent2026` (`leanprover/leagent`, `lean-extract`) and `quanta2026rh`. Required before any submission.
+- [x] Audit every reference; replace `leagent2026` by LeanDojo, remove `quanta2026rh`, restore the Explorable Proofs conference record ([docs/VALIDATION.md](docs/VALIDATION.md) §7).
+- [ ] Re-check `sutherland2026rh` (could not be confirmed by search) before submission.
 - [ ] Decide when the repository becomes public; until then the paper says "private, available on request".
 
 ## P1 — Milestone A: real extraction

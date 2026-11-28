@@ -9,6 +9,9 @@
 - Fixed: reports and traces were written with CRLF on Windows; now LF on all platforms.
 - Added `examples/lean/SwapConjunction.lean` (the paper's microcase) and `examples/lean/lean-toolchain` (Lean 4.19.0); CI now checks both Lean examples.
 - Contributor guide and research TODO list rewritten.
+- Bibliography audited entry by entry: `leagent2026` replaced by LeanDojo (NeurIPS 2023), `quanta2026rh` and the uncited `scopeledger2026` removed, Explorable Proofs (UIST 2026) restored, LeanAgent added, several page ranges and DOIs corrected.
+- Related work: comparison table by primary purpose; the proposed contribution stated as a combination, with no novelty claimed for existing components.
+- `LICENSE` copyright harmonised with DPT-Lab; `scripts/publish_github.ps1` (public repository creation via `gh`) removed.
 
 ## 0.1.0 — prototype
 

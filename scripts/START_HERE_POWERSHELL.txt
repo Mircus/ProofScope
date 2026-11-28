@@ -1,7 +1,7 @@
 ProofScope v0.1 — Windows quickstart
 ====================================
 
-1. Extract ProofScope-v0.1.zip into C:\Users\<YOU>\Desktop\ProofScope
+1. Clone or extract ProofScope into C:\Users\<YOU>\Desktop\ProofScope
 2. Open Windows PowerShell (or a VS Code terminal).
 3. Run:
 
@@ -15,14 +15,11 @@ ProofScope v0.1 — Windows quickstart
 
 4. An HTML atlas will open. It is local and uses no remote API.
 5. Optional: install Lean 4 (and Lake) from https://lean-lang.org/install/manual/
-6. Run this only AFTER Lean is installed, if you wish to check the sample Lean file:
+6. Run this only AFTER Lean is installed (via elan), if you wish to check the sample
+   Lean files. The toolchain is pinned in examples\lean\lean-toolchain:
 
    .\.venv\Scripts\proofscope.exe check examples\lean\RotateAdd.lean --checker lean
+   .\.venv\Scripts\proofscope.exe check examples\lean\SwapConjunction.lean --checker lean
 
-7. To make your own NEW public GitHub repository, install Git and GitHub CLI,
-   run `gh auth login` and then, from the project root, run:
-
-   .\scripts\publish_github.ps1 -Owner Mircus -Repo ProofScope
-
-The publisher does not force-push over existing GitHub repositories.
+The repository already exists; use ordinary Git to pull and push.
 Do not claim the curated mathematical concepts are Lean-certified.
