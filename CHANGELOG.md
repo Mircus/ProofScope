@@ -11,6 +11,7 @@
 - Contributor guide and research TODO list rewritten.
 - Bibliography audited entry by entry: `leagent2026` replaced by LeanDojo (NeurIPS 2023), `quanta2026rh` and the uncited `scopeledger2026` removed, Explorable Proofs (UIST 2026) restored, LeanAgent added, several page ranges and DOIs corrected.
 - Related work: comparison table by primary purpose; the proposed contribution stated as a combination, with no novelty claimed for existing components.
+- Paper: dated addendum (§7.4) on the readable and compact GRH editions of 25 November 2026, with Sutherland's measurements as an example of multidimensional proof complexity; the three editions proposed as a future benchmark.
 - `LICENSE` copyright harmonised with DPT-Lab; `scripts/publish_github.ps1` (public repository creation via `gh`) removed.
 
 ## 0.1.0 — prototype

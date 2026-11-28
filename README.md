@@ -163,7 +163,7 @@ Both report `FILE_ACCEPTED_BY_LEAN`, which concerns the source files only. CI ru
 
 ## The paper
 
-[`Paper/main.pdf`](Paper/main.pdf) is *ProofScope: From Machine-Checked Proofs to Mathematical Understanding*, version 1.1 (28 November 2026). It is a research proposal and prototype description, not a report of empirical results. Version 1.1 adds a section on geometric proof complexity (Statman, Buss, Carbone, Semmes), a section on the companion project DPT-Lab, and a table comparing the proposed trust labels with what v0.1 implements.
+[`Paper/main.pdf`](Paper/main.pdf) is *ProofScope: From Machine-Checked Proofs to Mathematical Understanding*, version 1.1 (28 November 2026). It is a research proposal and prototype description, not a report of empirical results. Version 1.1 adds a section on geometric proof complexity (Statman, Buss, Carbone, Semmes), a section on the companion project DPT-Lab, a table comparing the proposed trust labels with what v0.1 implements, and a dated addendum on the shorter Lean editions of the GRH development (ProofScope has not analysed them).
 
 `Paper/build.sh` rebuilds the PDF from the committed `Paper/main.tex` and `Paper/refs.bib` in the Docker image `texlive/texlive:latest-medium`; the result is byte-identical to the committed PDF for the same image version, and the script fails on any LaTeX or BibTeX warning.
 

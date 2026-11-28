@@ -8,7 +8,8 @@ A backlog, not an authorization to build everything. Take one well-defined task 
 - [x] Check every prototype claim in the paper against the code ([docs/VALIDATION.md](docs/VALIDATION.md)).
 - [x] Compile the Lean examples with a pinned toolchain; check them in CI.
 - [x] Audit every reference; replace `leagent2026` by LeanDojo, remove `quanta2026rh`, restore the Explorable Proofs conference record ([docs/VALIDATION.md](docs/VALIDATION.md) §7).
-- [ ] Re-check `sutherland2026rh` (could not be confirmed by search) before submission.
+- [x] `sutherland2026rh` confirmed by the author (page updated 27 November 2026).
+- [ ] Record for DPT-Lab's next errata update: Carbone 1999 pages 1–67 (not 1–76); Carbone–Semmes 1999 is an IHES preprint (M/96/64, 1996), not *Colloquium Logicum*.
 - [ ] Decide when the repository becomes public; until then the paper says "private, available on request".
 
 ## P1 — Milestone A: real extraction
@@ -37,6 +38,7 @@ A backlog, not an authorization to build everything. Take one well-defined task 
 - [ ] Build the benchmark families of Appendix C, each with alternate proofs and a known counterexample.
 - [ ] Design and pre-register a small blinded comprehension and transfer study.
 - [ ] Pilot on a bounded dependency slice of a large formalization.
+- [ ] Comparative benchmark on the original, readable and compact Lean editions of the GRH development (paper, §7.4): same five theorems, different source length, elaborated size and checking cost. Proposed only.
 
 ## Definition of done
 

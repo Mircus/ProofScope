@@ -86,7 +86,7 @@ Each is checked against DPT-Lab v0.4 (`main` at `8252c9f`). They are stated in t
 
 ## 7. Reference audit (final, v1.1)
 
-All 40 entries of `Paper/refs.bib` were checked on 28 November 2026 against a primary source, publisher record, conference listing or bibliographic database. Every entry is cited, and every citation key resolves (checked by script and by the build, which fails on undefined citations).
+All 43 entries of `Paper/refs.bib` were checked on 28 November 2026 against a primary source, publisher record, conference listing or bibliographic database. Every entry is cited, and every citation key resolves (checked by script and by the build, which fails on undefined citations).
 
 Status key: **confirmed** — matched against the source given; **author-sourced** — taken from the author's own investigation, not independently confirmed here; **self** — the author's own work.
 
@@ -94,7 +94,10 @@ Status key: **confirmed** — matched against the source given; **author-sourced
 | --- | --- | --- |
 | `alpoge2026` | confirmed: announcement exists (Lean community post, `riemann-rev`, secondary reports) | none |
 | `leanmathlib2026rh` | confirmed: Lean community blog post of 21 Nov 2026 | now also cited for the release (replaces Quanta) |
-| `sutherland2026rh` | **not confirmed**: the page `math.mit.edu/~drew/grh/` did not appear in searches; secondary reports describe Sutherland's checks as still in progress on 23 Nov | none; the author consulted it on 21 Nov and should re-check it before submission |
+| `sutherland2026rh` | author-sourced: the author confirmed the page (last updated 27 Nov 2026, 17:27 UTC), including the five theorem statements and their scope; my searches did not index it, but secondary reports cite it | note updated (last updated 27 Nov) |
+| `sernau2026grh` | confirmed: repository `lsernau/grh-lean` with readable and compact editions, released 25 Nov 2026 (secondary reports agree) | **added** (addendum §7.4) |
+| `sutherland2026short` | author-sourced: `math.mit.edu/~drew/shortgrh/`, source of the line counts (299,902 / 76,149), export sizes (4.49 GB / 5.17 GB) and the `lean4lean` resource difference; not indexed by search | **added**; no title is given because none was confirmed |
+| `rubinstein2026guide` | confirmed: Waterloo page "Alpöge/Claude proof of the Generalized Riemann Hypothesis"; date 27 Nov is author-sourced | **added**
 | `riemannrev2026` | confirmed: GitHub repository `nasqret/riemann-rev` | none |
 | `demoura2021lean` | confirmed: Springer, CADE-28, LNCS 12699, pp. 625–635 | series and volume added |
 | `mathlib2020` | confirmed: ACM, CPP 2020, pp. 367–381 | none |
@@ -135,7 +138,7 @@ Removed: `leagent2026` (the repository `leanprover/leagent` and its `lean-extrac
 
 Descriptions of external tools now state only what their own papers document: LeanDojo (extraction of proof states, tactics and premises; interaction), LeanDojo-v2 (tracing, training, proof search), LeanAgent (lifelong learning for theorem proving), LeanArchitect (blueprint generation and dependency inference), Explorable Proofs (written proof to formal representation; 16-participant study), ProofOptimizer (language-model proof shortening checked by Lean). The paper claims no novelty or superiority for any of these components; its proposed contribution is stated as a combination (§8, end).
 
-Note for DPT-Lab, which is frozen and was not changed: its bibliography has `Carbone1999a` with pages 1–76 (should be 1–67) and `CarboneSemmes1999` in "Colloquium Logicum" (attested only as an IHES preprint).
+**DPT-Lab errata (for a future errata update; DPT-Lab is frozen and was not changed):** its bibliography has `Carbone1999a` with pages 1–76 (should be 1–67) and `CarboneSemmes1999` in "Colloquium Logicum" (attested only as an IHES preprint).
 
 ## 8. Reproduce
 
