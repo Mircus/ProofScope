@@ -54,7 +54,7 @@ No defects were found in trace validation, concept labelling, HTML escaping or t
 ### Repository changes (final pass)
 
 - `LICENSE`: copyright notice harmonised with DPT-Lab, "Copyright (c) 2026 Mirco A. Mannucci and contributors"; the license text is otherwise identical to DPT-Lab's. The manuscript keeps the HoloMathics LLC affiliation.
-- `scripts/publish_github.ps1` removed: it created a new **public** repository through `gh`. The repository exists and stays private; ordinary Git is sufficient. `scripts/START_HERE_POWERSHELL.txt` no longer refers to it.
+- `scripts/publish_github.ps1` removed: it created a new **public** repository through `gh`. The repository exists and stays private; ordinary Git is sufficient. The Windows quickstart text file `scripts/START_HERE_POWERSHELL.txt` was later removed at the maintainer's request; `scripts/install_and_demo.ps1` and the README cover installation.
 
 ## 5. Manuscript weaknesses (v1.0) and how v1.1 handles them
 
